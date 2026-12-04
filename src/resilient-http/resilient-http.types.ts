@@ -9,3 +9,10 @@ export interface KeepAliveOptions {
   http?: HttpAgentOptions;
   https?: HttpsAgentOptions;
 }
+
+export interface ResilientHttpModuleOptions {
+  baseUrl?: string;
+  timeoutMs?: number;
+  headers?: Record<string, string>;
+  keepAlive?: KeepAliveOptions;
+}
