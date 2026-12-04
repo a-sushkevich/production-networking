@@ -1,3 +1,4 @@
+import { AxiosRequestConfig } from 'axios';
 import { AgentOptions as HttpAgentOptions } from 'node:http';
 import { AgentOptions as HttpsAgentOptions } from 'node:https';
 
@@ -10,9 +11,12 @@ export interface KeepAliveOptions {
   https?: HttpsAgentOptions;
 }
 
-export interface ResilientHttpModuleOptions {
+export interface HttpModuleOptions {
   baseUrl?: string;
   timeoutMs?: number;
   headers?: Record<string, string>;
   keepAlive?: KeepAliveOptions;
 }
+
+export type RequestConfig = AxiosRequestConfig & {};
+export const HTTP_OPTIONS = Symbol('HTTP_OPTIONS');
