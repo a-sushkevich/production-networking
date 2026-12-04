@@ -2,6 +2,8 @@ import { Module } from '@nestjs/common';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { HttpModule } from './http/http.module.js';
+import { DemoController } from './demo/demo.controller.js';
+import { UpstreamController } from './demo/upstream.controller.js';
 
 @Module({
   imports: [
@@ -15,7 +17,7 @@ import { HttpModule } from './http/http.module.js';
       },
     }),
   ],
-  controllers: [AppController],
+  controllers: [AppController, DemoController, UpstreamController],
   providers: [AppService],
 })
 export class AppModule {}
