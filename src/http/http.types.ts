@@ -1,4 +1,4 @@
-import { AxiosRequestConfig } from 'axios';
+import { AxiosRequestConfig, Method } from 'axios';
 import { AgentOptions as HttpAgentOptions } from 'node:http';
 import { AgentOptions as HttpsAgentOptions } from 'node:https';
 
@@ -11,11 +11,20 @@ export interface KeepAliveOptions {
   https?: HttpsAgentOptions;
 }
 
+export interface RetryOptions {
+  retries?: number;
+  minDelayMs?: number;
+  maxDelayMs?: number;
+  retryMethods?: Method[];
+  retryStatusCodes: number[];
+}
+
 export interface HttpModuleOptions {
   baseUrl?: string;
   timeoutMs?: number;
   headers?: Record<string, string>;
   keepAlive?: KeepAliveOptions;
+  retry?: RetryOptions;
 }
 
 export type RequestConfig = AxiosRequestConfig & {};
