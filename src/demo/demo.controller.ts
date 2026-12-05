@@ -16,6 +16,7 @@ export class DemoController {
 
       return {
         upstream: data,
+        breaker: this.http.getBreakerStats(),
       };
     } catch (error) {
       if (error instanceof AxiosError) {

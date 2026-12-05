@@ -15,10 +15,13 @@ import { UpstreamController } from './demo/upstream.controller.js';
         maxSockets: 128,
         maxFreeSockets: 32,
       },
+      circuitBreaker: {
+        timeoutMs: 20_000,
+      },
       retry: {
-        retries: 3,
-        retryMethods: ['get'], // only Get request to retry
-        retryStatusCodes: [503], // only 503 status to retry
+        retries: 0, // retries disabled for circuit breaker testing
+        //   retryMethods: ['get'], // only Get request to retry
+        //   retryStatusCodes: [503], // only 503 status to retry
       },
     }),
   ],

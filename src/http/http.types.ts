@@ -16,7 +16,7 @@ export interface RetryOptions {
   minDelayMs?: number;
   maxDelayMs?: number;
   retryMethods?: Method[];
-  retryStatusCodes: number[];
+  retryStatusCodes?: number[];
 }
 
 export interface HttpModuleOptions {
@@ -25,7 +25,20 @@ export interface HttpModuleOptions {
   headers?: Record<string, string>;
   keepAlive?: KeepAliveOptions;
   retry?: RetryOptions;
+  circuitBreaker?: CircuitBreakerOptions;
 }
 
-export type RequestConfig = AxiosRequestConfig & {};
+export interface CircuitBreakerOptions {
+  timeoutMs?: number;
+  errorThresholdPercentage?: number;
+  resetTimeoutMs?: number;
+  rollingCountTimeoutMs?: number;
+  rollingCountBuckets?: number;
+  volumeTreshold?: number;
+  name?: string;
+}
+
+export type RequestConfig = AxiosRequestConfig & {
+  skipCircuitBreaker?: boolean;
+};
 export const HTTP_OPTIONS = Symbol('HTTP_OPTIONS');
