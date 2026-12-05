@@ -37,6 +37,10 @@ export class HttpService {
     return this.breaker.fire(axiosConfig);
   }
 
+  post<T = unknown>(url: string, data?: unknown, config: RequestConfig = {}) {
+    return this.request<T>({ ...config, method: 'post', url, data });
+  }
+
   get<T = unknown>(url: string, config: RequestConfig = {}) {
     return this.request<T>({ ...config, url, method: 'get' });
   }

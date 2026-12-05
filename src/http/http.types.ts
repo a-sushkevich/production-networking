@@ -26,6 +26,7 @@ export interface HttpModuleOptions {
   keepAlive?: KeepAliveOptions;
   retry?: RetryOptions;
   circuitBreaker?: CircuitBreakerOptions;
+  idempotency?: IdempotencyOptions;
 }
 
 export interface CircuitBreakerOptions {
@@ -41,4 +42,11 @@ export interface CircuitBreakerOptions {
 export type RequestConfig = AxiosRequestConfig & {
   skipCircuitBreaker?: boolean;
 };
+
+export interface IdempotencyOptions {
+  enabled?: boolean;
+  headerName?: string;
+  methods?: Method[];
+}
+
 export const HTTP_OPTIONS = Symbol('HTTP_OPTIONS');

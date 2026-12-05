@@ -29,6 +29,22 @@ export class DemoController {
     }
   }
 
+  @Get('create-order')
+  async createOrder(@Query('key') key = 'demo-key') {
+    const { data } = await this.http.post(
+      '/upstream/create-order',
+      {
+        sku: 'widget-42',
+        qt1: 1,
+      },
+      {
+        headers: { 'Idempotency-Key': key },
+      },
+    );
+
+    return data;
+  }
+
   @Get('keepalive')
   async keepalive(@Query('count') count = '5') {
     const n = Number(count);
